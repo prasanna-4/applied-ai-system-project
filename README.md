@@ -4,6 +4,23 @@ An applied AI system that turns a natural language listening request into person
 
 ---
 
+## Demo Walkthrough
+
+> **Video demo:** [Watch on Loom](https://www.loom.com/share/REPLACE_WITH_YOUR_LOOM_LINK) *(record a 2-3 minute walkthrough and replace this link)*
+
+The screenshots below show three end-to-end runs captured from the CLI.
+
+**Study session**  
+![Study session demo](assets/demo_study.png)
+
+**Workout session**  
+![Workout session demo](assets/demo_workout.png)
+
+**Nostalgic evening**  
+![Nostalgic evening demo](assets/demo_nostalgic.png)
+
+---
+
 ## Base Project
 
 **Original project:** Module 3 — Music Recommender Simulation  
@@ -13,54 +30,9 @@ The original system implemented a content-based music recommendation algorithm t
 
 ## System Architecture
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      User Input (CLI)                        │
-│         "I need calm study music, something acoustic"        │
-└────────────────────────────┬────────────────────────────────┘
-                             │
-                    ┌────────▼────────┐
-                    │  Guardrails     │  validate_user_input()
-                    │  (sanitize,     │  • length check
-                    │   length check) │  • character filtering
-                    └────────┬────────┘
-                             │
-               ┌─────────────▼──────────────┐
-               │  STEP 1 — PARSE (Claude)   │
-               │  extract_music_preferences  │  tool_use →
-               │  → genre, mood, energy,     │  structured JSON
-               │    likes_acoustic,          │
-               │    confidence, reasoning    │
-               └─────────────┬──────────────┘
-                             │
-           ┌─────────────────▼──────────────────┐
-           │  STEP 2 — RETRIEVE (Recommender)   │
-           │  Content-based scoring of 25 songs  │
-           │  → top-5 (song, score, explanation) │
-           └─────────────────┬──────────────────┘
-                             │
-              ┌──────────────▼────────────────┐
-              │  STEP 3 — GENERATE (Claude)   │
-              │  Natural language reply using  │
-              │  prompt caching on sys prompt  │
-              │  → conversational response     │
-              └──────────────┬────────────────┘
-                             │
-               ┌─────────────▼──────────────┐
-               │  Structured Output (CLI)    │
-               │  • Extracted preferences    │
-               │  • Ranked songs + scores    │
-               │  • Advisor reply            │
-               └─────────────────────────────┘
-                             │
-               ┌─────────────▼──────────────┐
-               │  Logging (logs/advisor.log) │
-               │  Every step logged with     │
-               │  timestamps + confidence    │
-               └─────────────────────────────┘
-```
+![System Architecture](assets/architecture.png)
 
-The architecture diagram image is also saved in [assets/architecture.png](assets/architecture.png).
+The pipeline has six stages: user input is validated by guardrails, then Claude parses the natural language request into a structured JSON preference object (tool use), the content-based retriever scores the 25-song catalog and returns the top 5, Claude generates a conversational reply using the retrieved results (with prompt caching), the results are printed to the CLI, and every step is logged with timestamps and confidence scores.
 
 ---
 
