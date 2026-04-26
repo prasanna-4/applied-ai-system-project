@@ -6,7 +6,7 @@ An applied AI system that turns a natural language listening request into person
 
 ## Demo Walkthrough
 
-> **Video demo:** [Watch on Loom](https://www.loom.com/share/REPLACE_WITH_YOUR_LOOM_LINK) *(record a 2-3 minute walkthrough and replace this link)*
+> **Video demo:** [Watch on Loom](https://www.loom.com/share/ca95bccd12f9445293eee968cf62445c)
 
 The screenshots below show three end-to-end runs captured from the CLI.
 
